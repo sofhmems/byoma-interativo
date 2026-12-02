@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BYOMA — Modelo de negócio e projeção financeira (2027–2031)</title>
+<style>
+  :root{
+    --ink:#14322A; --green:#1F6E43; --mint:#E5F1E8; --cream:#FBF7EE;
+    --coin:#F2B705; --coral:#C4475C; --gold:#C98F00; --muted:#4A5A52;
+    --line:#D5E6DA; --paper:#FFFDF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#EFE8DA;color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  .by{max-width:1180px;margin:0 auto;background:var(--cream);overflow:hidden}
+  .by h1,.by h2,.by h3,.by .f{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;font-weight:700;margin:0;letter-spacing:-.01em}
+  .by p{margin:0}
+  .by [hidden]{display:none!important}
+  .top{background:var(--ink);color:var(--cream);padding:26px 30px 0}
+  .brand{display:flex;align-items:center;gap:16px}
+  .brand h1{font-size:40px;line-height:1}
+  .brand h1 span{color:var(--coin)}
+  .brand p{color:#CFE5D8;font-size:17px;margin-top:6px}
+  .brand .tag{margin-left:auto;color:#A9CDBB;font-size:13px;text-align:right;line-height:1.5}
+  #btn-costura{cursor:pointer;flex:none;transition:transform .2s ease;outline:none}
+  #btn-costura:hover{transform:rotate(-8deg)}
+  #btn-costura:focus-visible{filter:drop-shadow(0 0 3px #FFF3C4)}
+  #btn-costura .botao{transform-origin:48px 47px}
+  #btn-costura.costurando .botao{animation:costurar .55s ease-in-out}
+  #btn-costura.costurando .linha{animation:brilho .55s ease-in-out}
+  @keyframes costurar{0%{transform:rotate(0)}35%{transform:rotate(12deg)}70%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
+  @keyframes brilho{0%,100%{stroke:#F2B705}50%{stroke:#FFFFFF}}
+  .tabs{display:flex;gap:6px;margin-top:22px;flex-wrap:wrap}
+  .tab{font:inherit;font-family:'Trebuchet MS',system-ui,sans-serif;font-weight:700;font-size:16px;border:0;cursor:pointer;padding:12px 18px;border-radius:14px 14px 0 0;background:rgba(251,247,238,.10);color:#CFE5D8;display:inline-flex;align-items:center;gap:8px;transition:background .15s,color .15s}
+  .tab:hover{background:rgba(251,247,238,.2)}
+  .tab i{width:10px;height:10px;border-radius:5px;display:inline-block}
+  .tab[aria-selected="true"]{background:var(--cream);color:var(--ink)}
+  .sec{padding:30px;display:flex;flex-direction:column;gap:26px}
+  .lead{font-size:19px;line-height:1.5;color:var(--muted);max-width:58em}
+  .h2{font-size:27px}
+  .h3{font-size:20px}
+  .note{font-size:14px;color:var(--muted);line-height:1.5}
+  /* BMC */
+  .bmc{display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:'sc sc pv pv rc' 'sc sc pv pv cn' 'rf rp at pa cs'}
+  .blk{font:inherit;text-align:left;cursor:pointer;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:6px;color:var(--ink);min-height:118px;transition:transform .15s,box-shadow .15s,border-color .15s}
+  .blk:hover{border-color:var(--green);transform:translateY(-2px)}
+  .blk:focus-visible{outline:3px solid var(--coin);outline-offset:2px}
+  .blk[aria-pressed="true"]{border-color:var(--green);background:var(--mint);box-shadow:0 8px 22px rgba(20,50,42,.12)}
+  .blk.pv{background:var(--coin);border-color:var(--coin)}
+  .blk.pv[aria-pressed="true"]{border-color:var(--ink)}
+  .blk b{font-family:'Trebuchet MS',system-ui,sans-serif;font-size:18px}
+  .blk span{font-size:14px;color:var(--muted)}
+  .blk.pv span{color:var(--ink)}
+  .blk em{font-style:normal;font-size:12px;color:var(--green);font-weight:700;margin-top:auto;letter-spacing:.03em}
+  .a-pv{grid-area:pv}.a-at{grid-area:at}.a-rp{grid-area:rp}.a-rc{grid-area:rc}.a-cn{grid-area:cn}.a-sc{grid-area:sc}.a-cs{grid-area:cs}.a-rf{grid-area:rf}
+  #bmc-detail{display:grid;gap:12px;margin-top:14px}
+  .det{background:var(--paper);border-radius:22px;border:2px solid var(--line);padding:22px 24px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px}
+  .det.on{border-color:var(--green);box-shadow:0 8px 22px rgba(20,50,42,.10)}
+  .det .q{font-size:13px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1.4px}
+  .det h3{font-size:27px;margin:5px 0 8px}
+  .det .ex{font-size:16px;color:var(--muted);line-height:1.45;margin-bottom:12px}
+  .det ul{margin:0;padding-left:20px;font-size:16px;line-height:1.5}
+  .det li{margin-bottom:6px}
+  .side{background:var(--mint);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+  .side .t{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--green)}
+  .side p{font-size:15px;line-height:1.5;color:var(--muted)}
+  @media(max-width:860px){
+    .bmc{grid-template-columns:1fr 1fr;grid-template-areas:'pv pv' 'sc sc' 'rc cn' 'rf rp' 'at pa' 'cs cs'}
+    .det{grid-template-columns:1fr}
+    .brand .tag{display:none}
+  }
+  /* scenario */
+  .hero{border-radius:22px;padding:24px 26px;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:flex-end}
+  .hero.pes{background:var(--coral)}.hero.base{background:var(--green)}.hero.oti{background:var(--coin);color:var(--ink)}
+  .hero .k{font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.92}
+  .hero h2{font-size:38px;line-height:1.05;margin-top:6px}
+  .hero p.s{font-size:18px;line-height:1.45;margin-top:10px;max-width:40em}
+  .verd{background:rgba(255,255,255,.18);border-radius:16px;padding:14px 18px;min-width:250px}
+  .hero.oti .verd{background:rgba(20,50,42,.10)}
+  .verd .l{font-size:13px;font-weight:700;opacity:.9}
+  .verd .v{font-family:'Trebuchet MS',system-ui;font-weight:700;font-size:27px;margin-top:2px}
+  .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start}
+  .why p{font-size:17px;line-height:1.5;color:var(--muted);margin-top:8px}
+  .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .chip{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+  .chip .v{font-family:'Trebuchet MS',system-ui;font-weight:700;font-size:24px}
+  .chip .l{font-size:13px;color:var(--muted);line-height:1.35}
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media(max-width:720px){.tiles{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}}
+  .tile{background:var(--paper);border-radius:18px;padding:17px;border:2px solid var(--line);display:flex;flex-direction:column;gap:4px}
+  .tile .v{font-family:'Trebuchet MS',system-ui;font-weight:700;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .tile .l{font-size:14px;color:var(--muted)}
+  .tile.good .v{color:var(--green)}.tile.bad .v{color:var(--coral)}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
+  .card{background:var(--paper);border-radius:20px;border:2px solid var(--line);padding:18px}
+  .card h3{font-size:19px;margin-bottom:4px}
+  .card .sub{font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.4}
+  .chart{position:relative;min-height:250px}
+  .chart svg{display:block;width:100%;height:auto;overflow:visible}
+  .chart svg text{fill:var(--muted);font-size:12px;font-family:'Segoe UI',system-ui,sans-serif}
+  .chart svg text.lbl{fill:var(--ink);font-weight:700}
+  .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--cream);border-radius:9px;padding:6px 9px;font-size:12px;white-space:nowrap;z-index:5}
+  .list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+  .list li{display:flex;gap:10px;font-size:15px;line-height:1.4}
+  .list li::before{content:'';flex:none;width:20px;height:20px;border-radius:10px;background:var(--mint);border:2px solid var(--green);margin-top:1px}
+  .list.act li::before{background:var(--coin);border-color:var(--coin)}
+  .formula{background:var(--mint);border-left:5px solid var(--green);border-radius:12px;padding:13px 15px;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.6;overflow-x:auto}
+  /* comparison */
+  .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+  .cc{border-radius:20px;overflow:hidden;background:var(--paper);border:2px solid var(--line);display:flex;flex-direction:column}
+  .cc .hd{padding:13px 17px;color:#fff;font-family:'Trebuchet MS',system-ui;font-weight:700;font-size:21px}
+  .cc .hd small{display:block;font-family:'Segoe UI',system-ui;font-weight:400;font-size:13px;opacity:.92;margin-top:2px}
+  .cc.pes .hd{background:var(--coral)}.cc.base .hd{background:var(--green)}.cc.oti .hd{background:var(--coin);color:var(--ink)}
+  .cc dl{margin:0;padding:13px 17px;display:grid;grid-template-columns:1fr auto;gap:8px 10px;font-size:14px}
+  .cc dt{color:var(--muted)}
+  .cc dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+  .leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .leg span{display:inline-flex;align-items:center;gap:6px}
+  .leg i{width:16px;height:5px;border-radius:3px;display:inline-block}
+  table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-bottom:2px solid var(--green)}
+  tbody tr:hover{background:var(--mint)}
+  .tbl-wrap{overflow-x:auto}
+  .foot{font-size:13px;color:var(--muted);padding:0 30px 26px;line-height:1.5}
+  .strip{display:flex;height:22px;border-radius:11px;overflow:hidden;margin-bottom:10px}
+  .hrow{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:7px}
+  .hrow i{width:11px;height:11px;border-radius:6px;flex:none}
+  .hrow .nm{flex:1}
+  .hrow b{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="by">
+  <header class="top">
+    <div class="brand">
+      <svg id="btn-costura" width="76" height="76" viewBox="0 0 96 96" role="button" tabindex="0" aria-pressed="false" aria-label="Botão de costura BYOMA — clique para costurar">
+        <title>Botão de costura BYOMA</title>
+        <circle cx="48" cy="48" r="44" fill="#F2B705"/>
+        <circle cx="48" cy="48" r="44" fill="none" stroke="#C08A00" stroke-width="2"/>
+        <g class="botao">
+          <circle cx="48" cy="47" r="25" fill="#14322A"/>
+          <circle cx="48" cy="47" r="19.5" fill="none" stroke="#3E6E58" stroke-width="2"/>
+          <circle cx="40" cy="39" r="3.6" fill="#FBF7EE"/><circle cx="56" cy="39" r="3.6" fill="#FBF7EE"/>
+          <circle cx="40" cy="55" r="3.6" fill="#FBF7EE"/><circle cx="56" cy="55" r="3.6" fill="#FBF7EE"/>
+          <path class="linha" d="M40 39 Q48 32 56 39 M40 55 Q48 62 56 55 M40 39 Q33 47 40 55 M56 39 Q63 47 56 55"
+                fill="none" stroke="#F2B705" stroke-width="2.2" stroke-linecap="round"/>
+          <path class="fio" d="M56 55 Q67 66 78 54" fill="none" stroke="#FFF3C4" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div>
+        <h1>BY<span>OMA</span></h1>
+        <p>Modelo de negócio e projeção financeira de 60 meses (2027 a 2031)</p>
+      </div>
+      <div class="tag">Dados da planilha “pl financeira byoma.xlsx”<br>Sofia Laís e Camile · START Incubadora</div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Seções">
+      <button type="button" class="tab" role="tab" data-tab="bmc" aria-selected="true" id="tab-bmc">Modelo de negócio</button>
+      <button type="button" class="tab" role="tab" data-tab="pes" aria-selected="false" id="tab-pes"><i style="background:#C4475C"></i>Pessimista</button>
+      <button type="button" class="tab" role="tab" data-tab="base" aria-selected="false" id="tab-base"><i style="background:#1F6E43"></i>Base</button>
+      <button type="button" class="tab" role="tab" data-tab="oti" aria-selected="false" id="tab-oti"><i style="background:#C98F00"></i>Otimista</button>
+      <button type="button" class="tab" role="tab" data-tab="cmp" aria-selected="false" id="tab-cmp">Comparar os 3</button>
+    </nav>
+  </header>
+
+  <section class="sec" data-panel="bmc" id="modelo">
+    <div>
+      <h2 class="h2">Modelo de negócio BYOMA</h2>
+      <p class="lead" style="margin-top:8px">Business Model Canvas conforme <strong>BMC BYOMA ATUALIZADO.pdf</strong>: os 9 blocos do negócio, do segmento de mercado à estrutura de custos. Todo o conteúdo está aberto abaixo; clique em um bloco para destacar o detalhe correspondente. Os números financeiros das demais abas vêm da planilha BYOMA.</p>
+    </div>
+    <div class="bmc" id="bmc-grid"></div>
+    <div id="bmc-detail"></div>
+  </section>
+
+  <div id="cenarios"></div>
+
+  <section class="sec" data-panel="cmp" id="comparar">
+    <div>
+      <h2 class="h2">Os três cenários lado a lado</h2>
+      <p class="lead" style="margin-top:8px">Mesma estrutura de custos e mesmo investimento. A única alavanca que muda é a receita: −20%, 0% e +10% em relação à meta da planilha.</p>
+    </div>
+    <div class="cmp" id="cmp-cards"></div>
+    <div class="two">
+      <div class="card">
+        <h3>Receita bruta por ano</h3>
+        <div class="leg"><span><i style="background:#C4475C"></i>Pessimista</span><span><i style="background:#1F6E43"></i>Base</span><span><i style="background:#C98F00"></i>Otimista</span></div>
+        <div class="chart" data-chart="cmp-receita"></div>
+      </div>
+      <div class="card">
+        <h3>Fluxo de caixa acumulado</h3>
+        <p class="sub">Inclui R$ 3.600 em jan/2026 e R$ 10.000 de capital de giro em jan/2027.</p>
+        <div class="leg"><span><i style="background:#C4475C"></i>Pessimista</span><span><i style="background:#1F6E43"></i>Base</span><span><i style="background:#C98F00"></i>Otimista</span></div>
+        <div class="chart" data-chart="cmp-caixa"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Resultado operacional por ano (aba Valuation)</h3>
+      <p class="sub">Linhas D33:H35 da planilha — conferência com a aba Indicadores.</p>
+      <div class="tbl-wrap"><table id="cmp-table"></table></div>
+    </div>
+  </section>
+
+  <p class="foot">Fontes: business model canvas em “BMC BYOMA ATUALIZADO.pdf”; números e premissas em “pl financeira byoma.xlsx”. Valores em reais, sem inflação além das premissas da planilha. Cenários calculados com a lógica da aba Valuation: apenas a receita varia; 11,28% dela (8,28% Simples + 3% propaganda) acompanha a receita, e os demais custos permanecem constantes. Payback = primeiro mês com saldo acumulado não negativo na aba “Fluxo Acumulado”; a planilha conta 12 meses pré-operacionais (2026) e adota jan/2027 como início da operação. Classificação conforme a própria planilha: pessoal/pró-labore (C.Fixos!BW8), comunicação (BW10) e veículos (BW12) são custos fixos; C.Variáveis contém apenas Simples, propaganda, manutenção e incubação.</p>
+</div>
+
+<script>
+const DATA = {"meta":{"cliente":"Sofia Laís e Camile","responsavel":"START Incubadora","regime":"Simples","aliquota":0.0828,"prop":0.1128,"investimento":13600.0,"giro":10000.0,"equipamentos":3600.0,"desconto":0.25,"perpetuidade":0.03,"vpFluxos":141500.762732,"valorTerminal":433432.446,"vpTerminal":142027.143905,"valorEmpresa":283527.906637,"vpl":269927.906637,"pesoPerpetuidade":0.500928,"tir":2.171409,"paybackMeses":23.0,"paybackMes":"nov/2027","paybackOperacao":11.0,"necessidadeCaixa":20455.02,"mesesPre":12.0},"anos":[2027,2028,2029,2030,2031],"anual":[{"ano":2027,"receita":73200.0,"cv":23389.38,"mc":49810.62,"cf":29520.0,"resultado":20290.62,"invest":10000.0,"margem":0.277194,"roi":1.491957},{"ano":2028,"receita":125280.0,"cv":21439.374,"mc":103840.626,"cf":62580.24,"resultado":41260.386,"invest":0.0,"margem":0.329345,"roi":3.033852},{"ano":2029,"receita":150960.0,"cv":24925.148,"mc":126034.852,"cf":62580.24,"resultado":63454.612,"invest":0.0,"margem":0.420341,"roi":4.66578},{"ano":2030,"receita":170940.0,"cv":28378.892,"mc":142561.108,"cf":62580.24,"resultado":79980.868,"invest":0.0,"margem":0.467889,"roi":5.880946},{"ano":2031,"receita":185220.0,"cv":30061.956,"mc":155158.044,"cf":62580.24,"resultado":92577.804,"invest":0.0,"margem":0.499826,"roi":6.807191}],"mensal":[{"n":1,"ano":2027,"mes":1,"receita":0.0,"cv":1217.51,"mc":-1217.51,"cf":2210.0,"resultado":-3427.51,"caixa":-17027.51},{"n":2,"ano":2027,"mes":2,"receita":0.0,"cv":1217.51,"mc":-1217.51,"cf":2210.0,"resultado":-3427.51,"caixa":-20455.02},{"n":3,"ano":2027,"mes":3,"receita":5850.0,"cv":1877.39,"mc":3972.61,"cf":2710.0,"resultado":1262.61,"caixa":-19192.41},{"n":4,"ano":2027,"mes":4,"receita":5850.0,"cv":1877.39,"mc":3972.61,"cf":2710.0,"resultado":1262.61,"caixa":-17929.8},{"n":5,"ano":2027,"mes":5,"receita":5850.0,"cv":1877.39,"mc":3972.61,"cf":2710.0,"resultado":1262.61,"caixa":-16667.19},{"n":6,"ano":2027,"mes":6,"receita":5850.0,"cv":1877.39,"mc":3972.61,"cf":2210.0,"resultado":1762.61,"caixa":-14904.58},{"n":7,"ano":2027,"mes":7,"receita":5850.0,"cv":1964.44,"mc":3885.56,"cf":2210.0,"resultado":1675.56,"caixa":-13229.02},{"n":8,"ano":2027,"mes":8,"receita":5850.0,"cv":1964.44,"mc":3885.56,"cf":2210.0,"resultado":1675.56,"caixa":-11553.46},{"n":9,"ano":2027,"mes":9,"receita":10750.0,"cv":2517.16,"mc":8232.84,"cf":2710.0,"resultado":5522.84,"caixa":-6030.62},{"n":10,"ano":2027,"mes":10,"receita":10750.0,"cv":2517.16,"mc":8232.84,"cf":2710.0,"resultado":5522.84,"caixa":-507.78},{"n":11,"ano":2027,"mes":11,"receita":10750.0,"cv":2517.16,"mc":8232.84,"cf":2710.0,"resultado":5522.84,"caixa":5015.06},{"n":12,"ano":2027,"mes":12,"receita":5850.0,"cv":1964.44,"mc":3885.56,"cf":2210.0,"resultado":1675.56,"caixa":6690.62},{"n":13,"ano":2028,"mes":1,"receita":7990.0,"cv":2488.832,"mc":5501.168,"cf":4965.02,"resultado":536.148,"caixa":7226.768},{"n":14,"ano":2028,"mes":2,"receita":7990.0,"cv":988.322,"mc":7001.678,"cf":4965.02,"resultado":2036.658,"caixa":9263.426},{"n":15,"ano":2028,"mes":3,"receita":12890.0,"cv":1541.042,"mc":11348.958,"cf":5465.02,"resultado":5883.938,"caixa":15147.364},{"n":16,"ano":2028,"mes":4,"receita":12890.0,"cv":3041.552,"mc":9848.448,"cf":5465.02,"resultado":4383.428,"caixa":19530.792},{"n":17,"ano":2028,"mes":5,"receita":12890.0,"cv":1541.042,"mc":11348.958,"cf":5465.02,"resultado":5883.938,"caixa":25414.73},{"n":18,"ano":2028,"mes":6,"receita":7990.0,"cv":988.322,"mc":7001.678,"cf":4965.02,"resultado":2036.658,"caixa":27451.388},{"n":19,"ano":2028,"mes":7,"receita":7990.0,"cv":2532.357,"mc":5457.643,"cf":4965.02,"resultado":492.623,"caixa":27944.011},{"n":20,"ano":2028,"mes":8,"receita":7990.0,"cv":1031.847,"mc":6958.153,"cf":4965.02,"resultado":1993.133,"caixa":29937.144},{"n":21,"ano":2028,"mes":9,"receita":12890.0,"cv":1584.567,"mc":11305.433,"cf":5465.02,"resultado":5840.413,"caixa":35777.557},{"n":22,"ano":2028,"mes":10,"receita":12890.0,"cv":3085.077,"mc":9804.923,"cf":5465.02,"resultado":4339.903,"caixa":40117.46},{"n":23,"ano":2028,"mes":11,"receita":12890.0,"cv":1584.567,"mc":11305.433,"cf":5465.02,"resultado":5840.413,"caixa":45957.873},{"n":24,"ano":2028,"mes":12,"receita":7990.0,"cv":1031.847,"mc":6958.153,"cf":4965.02,"resultado":1993.133,"caixa":47951.006},{"n":25,"ano":2029,"mes":1,"receita":10130.0,"cv":2855.729,"mc":7274.271,"cf":4965.02,"resultado":2309.251,"caixa":50260.257},{"n":26,"ano":2029,"mes":2,"receita":10130.0,"cv":1273.239,"mc":8856.761,"cf":4965.02,"resultado":3891.741,"caixa":54151.998},{"n":27,"ano":2029,"mes":3,"receita":15030.0,"cv":1825.959,"mc":13204.041,"cf":5465.02,"resultado":7739.021,"caixa":61891.019},{"n":28,"ano":2029,"mes":4,"receita":15030.0,"cv":3408.449,"mc":11621.551,"cf":5465.02,"resultado":6156.531,"caixa":68047.55},{"n":29,"ano":2029,"mes":5,"receita":15030.0,"cv":1825.959,"mc":13204.041,"cf":5465.02,"resultado":7739.021,"caixa":75786.571},{"n":30,"ano":2029,"mes":6,"receita":10130.0,"cv":1273.239,"mc":8856.761,"cf":4965.02,"resultado":3891.741,"caixa":79678.312},{"n":31,"ano":2029,"mes":7,"receita":10130.0,"cv":2855.729,"mc":7274.271,"cf":4965.02,"resultado":2309.251,"caixa":81987.563},{"n":32,"ano":2029,"mes":8,"receita":10130.0,"cv":1273.239,"mc":8856.761,"cf":4965.02,"resultado":3891.741,"caixa":85879.304},{"n":33,"ano":2029,"mes":9,"receita":15030.0,"cv":1825.959,"mc":13204.041,"cf":5465.02,"resultado":7739.021,"caixa":93618.325},{"n":34,"ano":2029,"mes":10,"receita":15030.0,"cv":3408.449,"mc":11621.551,"cf":5465.02,"resultado":6156.531,"caixa":99774.856},{"n":35,"ano":2029,"mes":11,"receita":15030.0,"cv":1825.959,"mc":13204.041,"cf":5465.02,"resultado":7739.021,"caixa":107513.877},{"n":36,"ano":2029,"mes":12,"receita":10130.0,"cv":1273.239,"mc":8856.761,"cf":4965.02,"resultado":3891.741,"caixa":111405.618},{"n":37,"ano":2030,"mes":1,"receita":12270.0,"cv":3397.121,"mc":8872.879,"cf":4965.02,"resultado":3907.859,"caixa":115313.477},{"n":38,"ano":2030,"mes":2,"receita":12270.0,"cv":1514.631,"mc":10755.369,"cf":4965.02,"resultado":5790.349,"caixa":121103.826},{"n":39,"ano":2030,"mes":3,"receita":16220.0,"cv":1960.191,"mc":14259.809,"cf":5465.02,"resultado":8794.789,"caixa":129898.615},{"n":40,"ano":2030,"mes":4,"receita":16220.0,"cv":3842.681,"mc":12377.319,"cf":5465.02,"resultado":6912.299,"caixa":136810.914},{"n":41,"ano":2030,"mes":5,"receita":16220.0,"cv":1960.191,"mc":14259.809,"cf":5465.02,"resultado":8794.789,"caixa":145605.703},{"n":42,"ano":2030,"mes":6,"receita":12270.0,"cv":1514.631,"mc":10755.369,"cf":4965.02,"resultado":5790.349,"caixa":151396.052},{"n":43,"ano":2030,"mes":7,"receita":12270.0,"cv":3397.121,"mc":8872.879,"cf":4965.02,"resultado":3907.859,"caixa":155303.911},{"n":44,"ano":2030,"mes":8,"receita":12270.0,"cv":1514.631,"mc":10755.369,"cf":4965.02,"resultado":5790.349,"caixa":161094.26},{"n":45,"ano":2030,"mes":9,"receita":16220.0,"cv":1960.191,"mc":14259.809,"cf":5465.02,"resultado":8794.789,"caixa":169889.049},{"n":46,"ano":2030,"mes":10,"receita":16220.0,"cv":3842.681,"mc":12377.319,"cf":5465.02,"resultado":6912.299,"caixa":176801.348},{"n":47,"ano":2030,"mes":11,"receita":16220.0,"cv":1960.191,"mc":14259.809,"cf":5465.02,"resultado":8794.789,"caixa":185596.137},{"n":48,"ano":2030,"mes":12,"receita":12270.0,"cv":1514.631,"mc":10755.369,"cf":4965.02,"resultado":5790.349,"caixa":191386.486},{"n":49,"ano":2031,"mes":1,"receita":13460.0,"cv":3549.423,"mc":9910.577,"cf":4965.02,"resultado":4945.557,"caixa":196332.043},{"n":50,"ano":2031,"mes":2,"receita":13460.0,"cv":1648.863,"mc":11811.137,"cf":4965.02,"resultado":6846.117,"caixa":203178.16},{"n":51,"ano":2031,"mes":3,"receita":17410.0,"cv":2094.423,"mc":15315.577,"cf":5465.02,"resultado":9850.557,"caixa":213028.717},{"n":52,"ano":2031,"mes":4,"receita":17410.0,"cv":3994.983,"mc":13415.017,"cf":5465.02,"resultado":7949.997,"caixa":220978.714},{"n":53,"ano":2031,"mes":5,"receita":17410.0,"cv":2094.423,"mc":15315.577,"cf":5465.02,"resultado":9850.557,"caixa":230829.271},{"n":54,"ano":2031,"mes":6,"receita":13460.0,"cv":1648.863,"mc":11811.137,"cf":4965.02,"resultado":6846.117,"caixa":237675.388},{"n":55,"ano":2031,"mes":7,"receita":13460.0,"cv":3549.423,"mc":9910.577,"cf":4965.02,"resultado":4945.557,"caixa":242620.945},{"n":56,"ano":2031,"mes":8,"receita":13460.0,"cv":1648.863,"mc":11811.137,"cf":4965.02,"resultado":6846.117,"caixa":249467.062},{"n":57,"ano":2031,"mes":9,"receita":17410.0,"cv":2094.423,"mc":15315.577,"cf":5465.02,"resultado":9850.557,"caixa":259317.619},{"n":58,"ano":2031,"mes":10,"receita":17410.0,"cv":3994.983,"mc":13415.017,"cf":5465.02,"resultado":7949.997,"caixa":267267.616},{"n":59,"ano":2031,"mes":11,"receita":17410.0,"cv":2094.423,"mc":15315.577,"cf":5465.02,"resultado":9850.557,"caixa":277118.173},{"n":60,"ano":2031,"mes":12,"receita":13460.0,"cv":1648.863,"mc":11811.137,"cf":4965.02,"resultado":6846.117,"caixa":283964.29}],"mix":{"2027":[{"fonte":"Serviço - Aluguel do Equipamento","valor":34200.0},{"fonte":"Serviço - Análise","valor":39000.0}],"2028":[{"fonte":"Serviço - Aluguel do Equipamento","valor":68400.0},{"fonte":"Serviço - Análise","valor":56880.0}],"2029":[{"fonte":"Serviço - Aluguel do Equipamento","valor":91200.0},{"fonte":"Serviço - Treinamento in company","valor":59760.0}],"2030":[{"fonte":"Serviço - Aluguel do Equipamento","valor":108300.0},{"fonte":"Serviço - Treinamento in company","valor":62640.0}],"2031":[{"fonte":"Serviço - Aluguel do Equipamento","valor":119700.0},{"fonte":"Serviço - Treinamento in company","valor":65520.0}]},"fixos":[{"nome":"Pessoal","v2027":13320.0,"v2028":46380.24},{"nome":"Despesas de Ocupação","v2027":0.0,"v2028":0.0},{"nome":"Despesas de Comunicação","v2027":1200.0,"v2028":1200.0},{"nome":"Impostos","v2027":0.0,"v2028":0.0},{"nome":"Despesas de Veículos","v2027":15000.0,"v2028":15000.0},{"nome":"Despesas com Serviços de Terceiros","v2027":0.0,"v2028":0.0},{"nome":"Despesas Gerais","v2027":0.0,"v2028":0.0},{"nome":"Despesas Financiamento anual","v2027":0.0,"v2028":0.0},{"nome":"TOTAL","v2027":29520.0,"v2028":62580.24}],"cenarios":{"pes":{"nome":"Pessimista","var":-0.2,"fluxo":[7302.012,19030.7028,36668.2696,49649.2744,59712.3672],"desc":"Receita 20% abaixo da base; custos não-proporcionais e fixos mantidos."},"base":{"nome":"Base","var":0.0,"fluxo":[20290.62,41260.386,63454.612,79980.868,92577.804],"desc":"Receita da planilha; custos não-proporcionais e fixos mantidos."},"oti":{"nome":"Otimista","var":0.1,"fluxo":[26784.924,52375.2276,76847.7832,95146.6648,109010.5224],"desc":"Receita 10% acima da base; custos não-proporcionais e fixos mantidos."}}};
+
+/* ---------- helpers ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+function svg(tag, attrs={}, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function fx(v,d=0){ return Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function brl(v){
+  if (v===null || v===undefined || !isFinite(+v)) return '—';
+  v=+v; const a=Math.abs(v), s=v<0?'−':'';
+  if (a>=1e6) return s+'R$ '+fx(a/1e6,2)+' mi';
+  if (a>=1e3) return s+'R$ '+fx(a/1e3,a>=1e5?0:1)+' mil';
+  return s+'R$ '+fx(a,0);
+}
+function brl2(v){ return (v<0?'−':'')+'R$ '+fx(Math.abs(v),2); }
+function pct(v,d=1){ return fx(v*100,d)+'%'; }
+const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function mesDesde2026(n){ const i=Math.max(0,Math.round(n))-1; return MESES[i%12]+'/'+String(2026+Math.floor(i/12)); }
+function mesOperacao(n){ return MESES[(n-1)%12]+'/'+String(2027+Math.floor((n-1)/12)); }
+function band(domain,a,b,pad=0.2){
+  const step=(b-a)/domain.length, bw=step*(1-pad);
+  return {pos:i=>a+i*step+(step-bw)/2, bw:bw};
+}
+function ticks(min,max,n=5){
+  if (!isFinite(min)||!isFinite(max)) return [0,1];
+  const span=(max-min)||Math.abs(max)||1, raw=span/n, mag=Math.pow(10,Math.floor(Math.log10(raw))), norm=raw/mag;
+  const step=(norm<=1?1:norm<=2?2:norm<=5?5:10)*mag;
+  const out=[]; for(let v=Math.floor(min/step)*step; v<=max+step*0.01; v+=step) out.push(+v.toFixed(10));
+  return out.length?out:[min,max];
+}
+function tip(host){
+  const t=document.createElement('div'); t.className='tip'; t.hidden=true; host.appendChild(t); return t;
+}
+function placeTip(host,t,x,y,text){
+  t.textContent=text; t.hidden=false;
+  const w=t.offsetWidth, W=host.clientWidth;
+  t.style.left=Math.max(0,Math.min(W-w,x-w/2))+'px';
+  t.style.top=Math.max(0,y-40)+'px';
+}
+function hbars(host, rows, colors){
+  host.replaceChildren();
+  const tot=rows.reduce((s,r)=>s+Math.max(0,r.value),0)||1;
+  const strip=document.createElement('div'); strip.className='strip';
+  rows.forEach((r,i)=>{
+    const seg=document.createElement('div');
+    seg.style.width=(100*Math.max(0,r.value)/tot)+'%';
+    seg.style.background=colors[i%colors.length];
+    strip.appendChild(seg);
+  });
+  host.appendChild(strip);
+  rows.forEach((r,i)=>{
+    const row=document.createElement('div'); row.className='hrow';
+    const dot=document.createElement('i'); dot.style.background=colors[i%colors.length];
+    const nm=document.createElement('span'); nm.className='nm'; nm.textContent=r.label;
+    const b=document.createElement('b'); b.textContent=brl(r.value)+' · '+fx(100*r.value/tot,0)+'%';
+    row.append(dot,nm,b); host.appendChild(row);
+  });
+}
+
+/* ---------- scenario math ---------- */
+const COR = {pes:'#C4475C', base:'#1F6E43', oti:'#C98F00'};
+const CEN = {
+  pes:{nome:'Pessimista', cls:'pes', titulo:'Receita abaixo da meta',
+    resumo:'Mesmo com 20% menos receita, o fluxo operacional continua positivo em todos os anos. O resultado de 2031 cai para R$ 59.712,37 e o payback vai para mai/2028.',
+    racional:'A planilha mantém custos não-proporcionais e custos fixos constantes. Como só 11,28% da receita varia junto, uma queda de 20% na receita reduz o resultado bem mais que 20%.',
+    condicoes:['Receita 20% menor que a meta em todos os anos de 2027 a 2031','Manutenção, incubação e equipe mantidos nos valores da planilha','Capital de giro de R$ 10.000 ainda recuperado em 2031'],
+    acao:['Acompanhar a ocupação dos equipamentos mês a mês','Negociar custos fixos antes de ampliar a estrutura','Reavaliar o preço do aluguel e da análise']},
+  base:{nome:'Base', cls:'base', titulo:'O cenário da planilha',
+    resumo:'Receita de R$ 73.200 em 2027 a R$ 185.220 em 2031. Resultado de R$ 20.290,62 a R$ 92.577,80, com payback em nov/2027.',
+    racional:'Os valores são os da aba Indicadores. O resultado é a margem de contribuição menos os custos fixos, com pró-labore e Simples Nacional já deduzidos.',
+    condicoes:['Receita mensal conforme a aba “Meta Rec Mensal”','Simples Nacional a 8,28% e propaganda a 3% da receita','Custos fixos de R$ 29.520 (2027) e R$ 62.580,24 (2028–2031)'],
+    acao:['Executar o plano de receitas por serviço','Controlar manutenção e incubação de perto','Validar o enquadramento tributário com o contador']},
+  oti:{nome:'Otimista', cls:'oti', titulo:'Receita acima da meta',
+    resumo:'Com 10% de receita adicional e a mesma estrutura de custos, o resultado de 2031 chega a R$ 109.010,52 — cerca de 18% acima da base.',
+    racional:'Cada real extra de receita contribui 88,72 centavos para o resultado, porque 11,28% vão para Simples e propaganda e o restante dos custos não muda.',
+    condicoes:['Receita 10% acima da meta em todos os anos','Mesmo custo de manutenção, incubação e equipe','Mesmo investimento inicial de R$ 13.600'],
+    acao:['Antecipar contratos de aluguel e análise','Ampliar os treinamentos in company','Medir a capacidade da equipe antes de expandir']}
+};
+function serieMensal(key){
+  const v=DATA.cenarios[key].var, p=DATA.meta.prop;
+  return DATA.mensal.map(m=>{
+    const r=m.receita*(1+v);
+    const cv=(m.cv-p*m.receita)+p*r;
+    return {n:m.n, ano:m.ano, mes:m.mes, receita:r, cv:cv, cf:m.cf, resultado:r-cv-m.cf};
+  });
+}
+function caixaSerie(key){
+  const out=[{n:0,caixa:-DATA.meta.equipamentos}];
+  let acc=-DATA.meta.equipamentos;
+  serieMensal(key).forEach(m=>{
+    acc+=m.resultado-(m.n===1?DATA.meta.giro:0);
+    out.push({n:m.n,caixa:acc});
+  });
+  return out;
+}
+function metricas(key){
+  const v=DATA.cenarios[key].var, s=caixaSerie(key), f=DATA.cenarios[key].fluxo;
+  const rec=DATA.anual[4].receita*(1+v);
+  const min=Math.min(...s.map(p=>p.caixa));
+  const pay=s.find(p=>p.n>0 && p.caixa>=0);
+  const acum=f.reduce((a,b)=>a+b,0);
+  return {
+    receita31:rec, resultado31:f[4], margem:f[4]/rec, acum:acum,
+    payback:pay?mesDesde2026(pay.n+12):'não atinge',
+    paybackOp:pay?pay.n:null, minCaixa:min,
+    serie:s, fluxo:f
+  };
+}
+const M = {pes:metricas('pes'),base:metricas('base'),oti:metricas('oti')};
+
+/* ---------- charts ---------- */
+function groupedBars(host, cats, groups, opts={}){
+  host.replaceChildren();
+  if(!host.getClientRects().length) return;
+  const W=Math.max(320,host.clientWidth), H=opts.h||270;
+  const m={t:24,r:8,b:34,l:opts.left||8};
+  const svgEl=svg('svg',{width:'100%',height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':opts.aria||'Gráfico de barras'},host);
+  const vals=groups.flatMap(g=>g.values);
+  const hi=Math.max(1,...vals)*1.06, lo=Math.min(0,...vals);
+  const y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+  const x0=band(cats,m.l,W-m.r,0.18), x1=band(groups.map(g=>g.label),0,x0.bw,0.09);
+  const tt=tip(host);
+  svgEl.appendChild(svg('line',{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:'#9DBFAE','stroke-width':1.2}));
+  cats.forEach((c,i)=>{
+    groups.forEach((g,j)=>{
+      const v=g.values[i], yy=y(Math.max(0,v));
+      const r=svg('rect',{x:x0.pos(i)+x1.pos(j),y:yy,width:x1.bw,height:Math.max(1,Math.abs(y(v)-y(0))),rx:4,fill:g.color,opacity:g.opacity||1},svgEl);
+      r.addEventListener('pointermove',ev=>{
+        const box=host.getBoundingClientRect();
+        placeTip(host,tt,ev.clientX-box.left,ev.clientY-box.top,`${c} · ${g.label}: ${brl(v)}`);
+      });
+      r.addEventListener('pointerleave',()=>tt.hidden=true);
+      if(x1.bw>26 && i===cats.length-1){
+        const t=svg('text',{class:'lbl','text-anchor':'middle',x:x0.pos(i)+x1.pos(j)+x1.bw/2,y:yy-6},svgEl);
+        t.textContent=brl(v);
+      }
+    });
+    const t=svg('text',{class:'lbl','text-anchor':'middle',x:x0.pos(i)+x0.bw/2,y:H-9},svgEl);
+    t.textContent=c;
+  });
+}
+function lineChart(host, series, opts={}){
+  host.replaceChildren();
+  if(!host.getClientRects().length) return;
+  const W=Math.max(320,host.clientWidth), H=opts.h||270;
+  const all=series.flatMap(s=>s.points.map(p=>p.y));
+  const lo=Math.min(0,...all), hi=Math.max(0,...all);
+  const stepN=ticks(lo,hi,5);
+  const probe=fx(stepN[stepN.length-1]);
+  const m={t:14,r:opts.right||12,b:30,l:Math.max(52,probe.length*7+12)};
+  const svgEl=svg('svg',{width:'100%',height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':opts.aria||'Gráfico de linha'},host);
+  const xmin=opts.xmin||1, xmax=opts.xmax||60;
+  const y=v=>m.t+(hiT-v)/(hiT-loT)*(H-m.t-m.b);
+  const loT=stepN[0], hiT=Math.max(stepN[stepN.length-1],hi);
+  const x=n=>m.l+(n-xmin)/(xmax-xmin)*(W-m.l-m.r);
+  stepN.forEach(t=>{
+    svg('line',{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),stroke:t===0?'#14322A':'#E3ECE6','stroke-width':t===0?1.5:1},svgEl);
+    const lb=svg('text',{'text-anchor':'end',x:m.l-6,y:y(t)+4},svgEl); lb.textContent=brl(t);
+  });
+  const anos=opts.anos||[1,13,25,37,49];
+  anos.forEach(n=>{
+    const lb=svg('text',{'text-anchor':n===1?'start':'middle',x:x(n),y:H-8},svgEl);
+    lb.textContent=String(2026+Math.ceil(n/12));
+  });
+  if(opts.area){
+    const p=series[0].points;
+    const d='M'+x(p[0].x)+' '+y(loT)+' '+p.map(q=>'L'+x(q.x)+' '+y(q.y)).join(' ')+' L'+x(p[p.length-1].x)+' '+y(loT)+' Z';
+    svg('path',{d:d,fill:series[0].color,opacity:.10},svgEl);
+  }
+  series.forEach(s=>{
+    const d=s.points.map((p,i)=>(i?'L':'M')+x(p.x)+' '+y(p.y)).join(' ');
+    svg('path',{d:d,fill:'none',stroke:s.color,'stroke-width':s.width||2.6,'stroke-linejoin':'round','stroke-linecap':'round'},svgEl);
+    if(opts.markers){
+      const mn=s.points.reduce((a,b)=>b.y<a.y?b:a,s.points[0]);
+      svg('circle',{cx:x(mn.x),cy:y(mn.y),r:4.5,fill:s.color},svgEl);
+      const lb=svg('text',{class:'lbl','text-anchor':x(mn.x)>W*.7?'end':'middle',x:x(mn.x),y:y(mn.y)+20},svgEl);
+      lb.textContent=`mínimo ${brl(mn.y)} (${mesDesde2026(mn.x+12)})`;
+      const last=s.points[s.points.length-1];
+      svg('text',{class:'lbl','text-anchor':'end',x:x(last.x),y:y(last.y)-8},svgEl).textContent=brl(last.y);
+    }
+  });
+  const tt=tip(host), dot=svg('circle',{r:4,fill:series[0].color,display:'none'},svgEl);
+  svg('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent'},svgEl)
+    .addEventListener('pointermove',ev=>{
+      const box=host.getBoundingClientRect(), px=ev.clientX-box.left;
+      const n=Math.max(xmin,Math.min(xmax,Math.round(xmin+(px-m.l)/(W-m.l-m.r)*(xmax-xmin))));
+      const s=series[0], p=s.points.find(q=>q.x===n);
+      if(!p) return;
+      dot.setAttribute('display',null); dot.setAttribute('cx',x(n)); dot.setAttribute('cy',y(p.y));
+      placeTip(host,tt,x(n),y(p.y),`${mesDesde2026(n+12)}: ${s.points.map(q=>q.x===n?brl(q.y):'').find(Boolean)||brl(p.y)}`);
+    });
+  svgEl.querySelector('rect[fill="transparent"]').addEventListener('pointerleave',()=>{tt.hidden=true;dot.setAttribute('display','none');});
+}
+
+/* ---------- BMC ---------- */
+const BMC = [
+  {k:'sc',a:'sc',t:'1. Segmento de mercado',q:'Quem é o cliente?',
+   ex:'Pequenas e médias confecções e marcas de moda que precisam escolher ou substituir materiais.',
+   items:['Pequenas e médias confecções e marcas de moda que precisam escolher ou substituir materiais para seus produtos.','Sem equipe especializada para comparar critérios ambientais, técnicos e econômicos.','Foco inicial: responsável pelo desenvolvimento de produto, compras ou sustentabilidade.'],
+   st:'Foco do canvas',sd:'O público é definido no BMC BYOMA atualizado: confecções e marcas de moda que decidem sobre materiais sem uma equipe dedicada à comparação de critérios.'},
+  {k:'pv',a:'pv',cls:'pv',t:'2. Proposta de valor',q:'Que valor a BYOMA entrega?',
+   ex:'Transformar dados dispersos em uma decisão clara sobre materiais e processos.',
+   items:['Decidir: comparar materiais e processos.','Equilibrar: impacto ambiental + desempenho + custo.','Simplificar: transformar dados dispersos em uma decisão clara.','Apoiar decisões mais eficientes e sustentáveis.'],
+   st:'As três palavras do PDF',sd:'Decidir, equilibrar e simplificar. O diferencial é combinar impacto ambiental, desempenho e custo em uma única decisão.'},
+  {k:'cn',a:'cn',t:'3. Canais',q:'Como a plataforma chega ao cliente?',
+   ex:'Demonstração, parcerias setoriais e canais diretos de aquisição.',
+   items:['Demonstração da plataforma','Parcerias com associações/organizações do setor','Indicação e venda direta'],
+   st:'Aquisição',sd:'Os canais do canvas são demonstração da plataforma, parcerias com associações do setor, indicação e venda direta.'},
+  {k:'rc',a:'rc',t:'4. Relacionamento com o cliente',q:'Como o cliente é acompanhado?',
+   ex:'Da primeira demonstração ao suporte contínuo e às atualizações.',
+   items:['Onboarding inicial','Piloto com empresas locais','Suporte técnico digital','Atualizações contínuas da plataforma'],
+   st:'Jornada do cliente',sd:'Onboarding inicial → piloto com empresas locais → suporte técnico digital → atualizações contínuas da plataforma.'},
+  {k:'rf',a:'rf',t:'5. Fontes de renda',q:'Como o negócio fatura?',
+   ex:'Receita recorrente de assinatura, com serviços complementares.',
+   items:['Assinatura mensal/anual da plataforma (SaaS)','Capacitação/implantação como serviço complementar.'],
+   st:'Modelo de receita',sd:'Assinatura recorrente (SaaS) como fonte principal; capacitação e implantação entram como serviço complementar.'},
+  {k:'rp',a:'rp',t:'6. Recursos chave',q:'Quais ativos sustentam a plataforma?',
+   ex:'Motor de comparação, base de dados rastreável e metodologia própria.',
+   items:['Motor de comparação multicritério BYOMA','Base de dados ambientais, técnicos e econômicos com rastreabilidade de fontes','Metodologia de comparação e ponderação','Especialistas/parceiros para validação dos dados'],
+   st:'Ativos centrais',sd:'O motor multicritério, a base com rastreabilidade de fontes e a metodologia de ponderação sustentam a proposta de valor.'},
+  {k:'at',a:'at',t:'7. Atividades chave',q:'O que precisa ser executado bem?',
+   ex:'Evolução da plataforma e confiabilidade da base de dados.',
+   items:['Desenvolvimento e evolução da plataforma','Coleta, validação, rastreabilidade e atualização dos dados','Comparação multicritério de materiais e processos','Testes com usuários e melhoria do modelo'],
+   st:'Rotina operacional',sd:'Evoluir a plataforma, manter a base confiável, executar comparações e testar com usuários para melhorar o modelo.'},
+  {k:'pa',a:'pa',t:'8. Parceiros chave',q:'Quem apoia a BYOMA?',
+   ex:'Universidades, fontes de dados, associações e empresas piloto.',
+   items:['Universidades e centros de pesquisa — apoio metodológico','Fornecedores/fontes de dados — alimentação da base','Associações e organizações locais do setor — acesso aos primeiros usuários','Empresas piloto — validação da solução'],
+   st:'Rede de apoio',sd:'Universidades e centros de pesquisa, fornecedores de dados, associações locais e empresas piloto — cada um com um papel definido no canvas.'},
+  {k:'cs',a:'cs',t:'9. Estrutura de custos',q:'Onde está o esforço financeiro?',
+   ex:'Plataforma, dados, infraestrutura e atendimento ao cliente.',
+   items:['Desenvolvimento e manutenção da plataforma','Aquisição, validação e atualização da base de dados','Infraestrutura e operação','Suporte e onboarding dos clientes'],
+   st:'Quatro blocos de custo',sd:'Os custos do canvas são plataforma, base de dados, infraestrutura e operação e suporte/onboarding dos clientes.'}
+];
+function buildBMC(){
+  const grid=$('#bmc-grid');
+  BMC.forEach(b=>{
+    const btn=document.createElement('button');
+    btn.type='button'; btn.className='blk a-'+b.a+(b.cls?' '+b.cls:'');
+    btn.dataset.blk=b.k; btn.setAttribute('aria-pressed',b.k==='pv'?'true':'false');
+    btn.innerHTML=`<b>${b.t}</b><span>${b.q}</span><em>${b.items.length} PONTOS</em>`;
+    grid.appendChild(btn);
+    const det=document.createElement('div');
+    det.className='det'+(b.k==='pv'?' on':''); det.dataset.det=b.k;
+    det.innerHTML=`<div><p class="q">${b.q}</p><h3>${b.t}</h3><p class="ex">${b.ex}</p><ul>${b.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>
+      <div class="side"><p class="t">${b.st}</p><p>${b.sd}</p></div>`;
+    $('#bmc-detail').appendChild(det);
+  });
+  grid.addEventListener('click',ev=>{
+    const b=ev.target.closest('[data-blk]'); if(!b) return;
+    $$('[data-blk]',grid).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    $$('[data-det]').forEach(d=>d.classList.toggle('on',d.dataset.det===b.dataset.blk));
+    const det=$('[data-det="'+b.dataset.blk+'"]');
+    if(det && det.scrollIntoView) det.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+}
+
+/* ---------- scenario pages ---------- */
+function tilesHTML(key){
+  const m=M[key], v=DATA.cenarios[key].var;
+  const t=(val,label,sign)=>`<div class="tile ${sign?(val>=0?'good':'bad'):''}"><p class="v">${val}</p><p class="l">${label}</p></div>`;
+  return `<div class="tiles">
+    ${t(brl(m.receita31),'Receita bruta em 2031','')}
+    ${t(brl(m.resultado31),'Resultado do exercício em 2031','sign')}
+    ${t(pct(m.margem),'Margem sobre a receita em 2031','')}
+    ${t(brl(m.acum),'Resultado acumulado de 2027 a 2031','sign')}
+    ${t(m.payback,'Payback incluindo o investimento de 2026','')}
+    ${t(brl(Math.abs(m.minCaixa)),'Necessidade máxima de caixa','')}
+  </div>`;
+}
+function buildScenarios(){
+  const host=$('#cenarios');
+  ['pes','base','oti'].forEach(k=>{
+    const c=CEN[k], m=M[k], v=DATA.cenarios[k].var;
+    const sec=document.createElement('section');
+    sec.className='sec'; sec.dataset.panel=k; sec.dataset.cen=k; sec.id='cenario-'+k; sec.hidden=true;
+    sec.innerHTML=`
+      <div class="hero ${c.cls}">
+        <div><p class="k">Cenário ${c.nome.toLowerCase()}</p><h2>${c.titulo}</h2><p class="s">${c.resumo}</p></div>
+        <div class="verd"><p class="l">Variação da receita</p><p class="v">${v>0?'+':''}${pct(v,0)}</p>
+          <p class="l" style="margin-top:6px">Payback estimado</p><p class="v">${m.payback}</p></div>
+      </div>
+      <div class="why"><div><h3 class="h3">Racional das premissas</h3><p>${c.racional}</p></div>
+        <div class="chips">
+          <div class="chip"><p class="v">${v>0?'+':''}${pct(v,0)}</p><p class="l">variação da receita em todos os anos</p></div>
+          <div class="chip"><p class="v">11,28%</p><p class="l">da receita variam com o faturamento</p></div>
+          <div class="chip"><p class="v">${brl(DATA.anual[0].cf)}</p><p class="l">custos fixos em 2027 (constantes)</p></div>
+          <div class="chip"><p class="v">${brl(DATA.anual[4].cf)}</p><p class="l">custos fixos de 2028 a 2031</p></div>
+          <div class="chip"><p class="v">${brl(DATA.meta.giro)}</p><p class="l">giro recuperado em 2031</p></div>
+        </div>
+      </div>
+      <div><h3 class="h3" style="margin-bottom:12px">Resultados em 5 anos</h3>${tilesHTML(k)}</div>
+      <div class="two">
+        <div class="card"><h3>Receita e resultado por ano</h3><p class="sub">Barra clara: receita bruta ajustada. Barra colorida: resultado operacional da aba Valuation.</p>
+          <div class="chart" data-chart="anual" data-cen="${k}"></div></div>
+        <div class="card"><h3>Fluxo de caixa acumulado</h3><p class="sub">Inclui R$ 3.600 em jan/2026 e R$ 10.000 de giro em jan/2027. Abaixo de zero é a necessidade de captação. Neste cenário, o saldo vira positivo em ${m.payback}.</p>
+          <div class="chart" data-chart="caixa" data-cen="${k}"></div></div>
+      </div>
+      <div class="two">
+        <div class="card"><h3>Composição da receita em 2031</h3><p class="sub">Serviços da aba “Meta Rec Mensal”, ajustados pela variação do cenário.</p><div id="mix-${k}"></div></div>
+        <div class="card"><h3>Custos em 2031</h3><p class="sub">Exatamente as duas linhas da DRE, sem rateio entre categorias. Variáveis (C.Variáveis): Simples 8,28% + propaganda 3% + manutenção + incubação. Fixos (C.Fixos!BW8:BW16): pessoal/pró-labore + comunicação + veículos + demais.</p><div id="custos-${k}"></div></div>
+      </div>
+      <div class="two">
+        <div class="card"><h3>Condições para o cenário se confirmar</h3><p class="sub">Premissas a acompanhar.</p><ul class="list">${c.condicoes.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        <div class="card"><h3>Plano de ação</h3><p class="sub">Decisão se os números se confirmarem.</p><ul class="list act">${c.acao.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      </div>
+      ${k==='base'?dcfCard():''}
+      <div class="card"><h3>DRE resumida do cenário</h3><p class="sub">Receita ajustada; custos não-proporcionais e fixos mantidos. Valores em R$ por ano.</p>
+        <div class="tbl-wrap"><table>${dreiTable(k)}</table></div></div>`;
+    host.appendChild(sec);
+  });
+}
+function dreiTable(k){
+  const p=DATA.meta.prop, v=DATA.cenarios[k].var;
+  const head='<thead><tr><th>Ano</th><th>Receita</th><th>Custos variáveis</th><th>Margem de contribuição</th><th>Custos fixos</th><th>Resultado</th></tr></thead>';
+  const body=DATA.anual.map((a,i)=>{
+    const r=a.receita*(1+v), cv=(a.cv-p*a.receita)+p*r, mc=r-cv, res=mc-a.cf;
+    return `<tr><td>${a.ano}</td><td>${brl2(r)}</td><td>${brl2(cv)}</td><td>${brl2(mc)}</td><td>${brl2(a.cf)}</td><td><b>${brl2(res)}</b></td></tr>`;
+  }).join('');
+  return head+'<tbody>'+body+'</tbody>';
+}
+function vpl(r,g){
+  const m=DATA.meta, f=m.investimento;
+  const fluxos=[-f,...DATA.cenarios.base.fluxo];
+  fluxos[5]+=m.giro;
+  let pv=0; for(let t=1;t<=5;t++) pv+=fluxos[t]/Math.pow(1+r,t);
+  const vt=DATA.anual[4].resultado*(1+g)/(r-g);
+  return pv+vt/Math.pow(1+r,5)-f;
+}
+function dcfCard(){
+  const m=DATA.meta;
+  const rs=[.20,.25,.30], gs=[.02,.03,.04];
+  const head='<thead><tr><th>Desconto \\ Perpetuidade</th>'+gs.map(g=>`<th>${pct(g,0)}</th>`).join('')+'</tr></thead>';
+  const body=rs.map(r=>`<tr><td>${pct(r,0)}</td>${gs.map(g=>`<td${r===.25&&g===.03?' style="color:#1F6E43;font-weight:700"':''}>${brl(vpl(r,g))}</td>`).join('')}</tr>`).join('');
+  return `<div class="card">
+    <h3>Valuation (DCF) — cenário base</h3>
+    <p class="sub">Premissas da aba Valuation: desconto de 25% a.a., crescimento na perpetuidade de 3% a.a. e capital de giro recuperado em 2031. A planilha usa jan/2027 como início da operação; a primeira receita aparece em mar/2027.</p>
+    <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(165px,1fr))">
+      <div class="tile"><p class="v">${brl(m.vpl)}</p><p class="l">VPL (valor presente líquido)</p></div>
+      <div class="tile"><p class="v">${brl(m.valorEmpresa)}</p><p class="l">Valor da empresa em jan/2027</p></div>
+      <div class="tile"><p class="v">${brl(m.valorTerminal)}</p><p class="l">Valor terminal em 2031 (Gordon)</p></div>
+      <div class="tile"><p class="v">${pct(m.pesoPerpetuidade,0)}</p><p class="l">Peso da perpetuidade no valor</p></div>
+      <div class="tile"><p class="v">${fx(m.tir*100,1)}%</p><p class="l">TIR em 5 anos (sem perpetuidade)</p></div>
+    </div>
+    <h3 style="font-size:17px;margin:18px 0 8px">Sensibilidade do VPL</h3>
+    <p class="sub">Calculada com a mesma fórmula da planilha, variando desconto e crescimento na perpetuidade.</p>
+    <div class="tbl-wrap"><table>${head}<tbody>${body}</tbody></table></div>
+    <p class="note" style="margin-top:10px">Fórmula: VPL = Σ FCF<sub>t</sub> / (1+r)<sup>t</sup> + [FCF<sub>2031</sub> × (1+g) / (r−g)] / (1+r)<sup>5</sup> − investimento inicial.</p>
+  </div>`;
+}
+
+/* ---------- comparison ---------- */
+function buildCompare(){
+  const cards=$('#cmp-cards');
+  ['pes','base','oti'].forEach(k=>{
+    const m=M[k], c=CEN[k];
+    const d=document.createElement('div'); d.className='cc '+c.cls; d.dataset.cen=k;
+    d.innerHTML=`<div class="hd">${c.nome}<small>${c.titulo} · ${DATA.cenarios[k].var>0?'+':''}${pct(DATA.cenarios[k].var,0)}</small></div>
+      <dl>
+        <dt>Receita em 2031</dt><dd>${brl(m.receita31)}</dd>
+        <dt>Resultado em 2031</dt><dd>${brl(m.resultado31)}</dd>
+        <dt>Resultado acumulado</dt><dd>${brl(m.acum)}</dd>
+        <dt>Margem em 2031</dt><dd>${pct(m.margem)}</dd>
+        <dt>Payback</dt><dd>${m.payback}</dd>
+        <dt>Necessidade de caixa</dt><dd>${brl(Math.abs(m.minCaixa))}</dd>
+      </dl>`;
+    cards.appendChild(d);
+  });
+  const t=$('#cmp-table');
+  t.innerHTML='<thead><tr><th>Ano</th><th>Pessimista</th><th>Base</th><th>Otimista</th></tr></thead><tbody>'+
+    DATA.anos.map((a,i)=>`<tr><td>${a}</td>`+['pes','base','oti'].map(k=>`<td>${brl2(DATA.cenarios[k].fluxo[i])}</td>`).join('')+'</tr>').join('')+'</tbody>';
+}
+
+/* ---------- chart dispatcher ---------- */
+function renderCharts(){
+  $$('[data-chart]').forEach(host=>{
+    if(!host.getClientRects().length) return;
+    const type=host.dataset.chart, k=host.dataset.cen;
+    if(type==='anual'){
+      groupedBars(host,DATA.anos.map(String),[
+        {label:'Receita',values:DATA.anual.map(a=>a.receita*(1+DATA.cenarios[k].var)),color:'#CFE2D5'},
+        {label:'Resultado',values:DATA.cenarios[k].fluxo,color:COR[k]}
+      ],{aria:`Receita e resultado por ano no cenário ${CEN[k].nome.toLowerCase()}`});
+    } else if(type==='caixa'){
+      lineChart(host,[{color:COR[k],points:M[k].serie.map(p=>({x:p.n,y:p.caixa}))}],
+        {area:true,markers:true,aria:`Fluxo de caixa acumulado no cenário ${CEN[k].nome.toLowerCase()}`});
+    } else if(type==='cmp-receita'){
+      groupedBars(host,DATA.anos.map(String),['pes','base','oti'].map(key=>({
+        label:CEN[key].nome,
+        values:DATA.anual.map(a=>a.receita*(1+DATA.cenarios[key].var)),
+        color:COR[key]
+      })),{aria:'Receita bruta por ano nos três cenários'});
+    } else if(type==='cmp-caixa'){
+      lineChart(host,['pes','base','oti'].map(key=>({
+        color:COR[key],width:2.4,
+        points:M[key].serie.map(p=>({x:p.n,y:p.caixa}))
+      })),{aria:'Fluxo de caixa acumulado nos três cenários'});
+    }
+  });
+  ['pes','base','oti'].forEach(k=>{
+    const p=DATA.meta.prop, vv=DATA.cenarios[k].var, a=DATA.anual[4];
+    hbars($('#mix-'+k),DATA.mix['2031'].map(r=>({label:r.fonte.replace('Serviço - ',''),value:r.valor*(1+vv)})),['#1F6E43','#F2B705','#9DBFAE']);
+    const cv31=(a.cv-p*a.receita)+p*a.receita*(1+vv);
+    hbars($('#custos-'+k),[
+      {label:'Custos variáveis (C.Variáveis)',value:cv31},
+      {label:'Custos fixos (C.Fixos)',value:a.cf}
+    ],['#C4475C','#14322A']);
+  });
+}
+
+/* ---------- tabs ---------- */
+const HASH = {modelo:'bmc','cenario-pes':'pes','cenario-base':'base','cenario-oti':'oti',comparar:'cmp'};
+function openTab(k){
+  $$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===k)));
+  $$('[data-panel]').forEach(s=>s.hidden=s.dataset.panel!==k);
+  const el=$('[data-panel="'+k+'"]');
+  if(el && history.replaceState) history.replaceState(null,'','#'+el.id);
+  renderCharts();
+}
+$$('[data-tab]').forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.tab)));
+
+/* ---------- botão de costura ---------- */
+const costura=$('#btn-costura');
+function costurar(){
+  costura.classList.remove('costurando');
+  void costura.getBoundingClientRect();
+  costura.classList.add('costurando');
+  costura.setAttribute('aria-pressed','true');
+}
+costura.addEventListener('click',costurar);
+costura.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){ e.preventDefault(); costurar(); }
+});
+costura.addEventListener('animationend',()=>{
+  costura.classList.remove('costurando');
+  costura.setAttribute('aria-pressed','false');
+});
+
+buildBMC(); buildScenarios(); buildCompare();
+const h=(location.hash||'').slice(1);
+openTab(HASH[h]||'bmc');
+window.addEventListener('hashchange',()=>{
+  const key=(location.hash||'').slice(1);
+  openTab(HASH[key]||'bmc');
+});
+window.addEventListener('resize',()=>requestAnimationFrame(renderCharts));
+</script>
+</body>
+</html>
